@@ -10,6 +10,8 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -36,9 +38,11 @@ public class Lab_02 extends Application {
         BorderPane root = new BorderPane();
         
         Label lblTop = new Label("Random game");
+        lblTop.setPadding(new Insets (10, 10, 10, 85));
         root.setTop(lblTop);
         
         Label lblBottom = new Label("Waiting...");
+        lblBottom.setPadding(new Insets (10, 10, 10, 100));
         root.setBottom(lblBottom);
         
         Label lblImage = new Label();
@@ -46,7 +50,13 @@ public class Lab_02 extends Application {
         root.setCenter(middle);
         
         Random random = new Random();
-        int rdmNum = random.nextInt(100, 121);
+        int rdmNum = random.nextInt(101, 121);
+        
+        
+        
+        
+        Image image = new Image("file:" + String.valueOf(rdmNum) + ".jpg");
+        lblImage.setGraphic(new ImageView(image));
         
        
         Scene scene = new Scene(root, 250, 300);
